@@ -101,6 +101,15 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 
 ---
 
+## Avoid CSV whenever possible
+
+- Exports, reports and data hand-offs are .xlsx (ClosedXML in C#, the house library), or JSON / parquet
+  between programs. Don't add a CSV export, import or report unless I ask for CSV by name.
+- If a plan, issue or spec calls for CSV, raise it rather than building it.
+- Reading a CSV that some other system already produces is fine; just don't create new ones.
+
+---
+
 ## Temporary files: use the project's own ./tmp
 
 - Scratch and working files go in a `tmp/` folder inside the current project (`./tmp`), not in the

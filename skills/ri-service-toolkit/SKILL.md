@@ -1,6 +1,6 @@
 ---
 name: ri-service-toolkit
-description: Use when building a .NET 9 service from RI's shared components (ExportKing, OhSheet, Anthea) deployed as a TinyWeb CGI, or registering a URL on the dw portal page. For passwords and the KeePass vault, use the Credentials skill.
+description: Use when building a .NET 9 service from RI's shared components (ExportKing, OhSheet, Anthea) deployed as a TinyWeb CGI, or registering a URL on the dw portal page. For boards on intra.ramsden-international.com (vsprod), use the intra-service skill; for passwords and the KeePass vault, use the Credentials skill.
 ---
 
 # RI Service Toolkit

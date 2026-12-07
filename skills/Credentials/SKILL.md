@@ -69,6 +69,7 @@ as**, under `kdbx-services`. This is the part that differs per kind of program.
 | You, interactively on Windows (dev, a hand-run tool) | Credential Manager target `kdbx-services`, account `kdbx-credentials`. Use `provision-credential.bat` in the libs repo. Already done on Matt's dev hosts |
 | Named service account (scheduled task, e.g. `NISAINT\scheduler.service.ac`) | `provision-runas.bat <account>` |
 | LocalSystem (TinyWeb CGIs on RIVSPROD02, NSSM services) | `runas` can't become SYSTEM. Use the one-shot scheduled task `R:\kdbx\provision-system.bat`. `cmdkey /list` as admin won't show it, so test by having the service read it |
+| Apache CGI as www-data (intra boards on vsprod, beast) | `/etc/kdbx/kdbx-services`, `root:www-data` 0440. C#: the Apache conf sets `SetEnv CREDENTIALS_DIRECTORY /etc/kdbx`; `kdbx-getfield` finds the file without it. Worked example: Leipzig, and the **intra-service** skill |
 | Linux systemd service | root-only file `/etc/credstore/kdbx-services` and `LoadCredential=kdbx-services:/etc/credstore/kdbx-services` in the unit (unencrypted: systemd 247, no `systemd-creds`). Reference unit: `S3ImageCache/deploy/s3imagecache.service` |
 | Linux, anything not launched by that unit (`dotnet run`, cron, a shell) | Set `CREDENTIALS_DIRECTORY` to a directory holding a `kdbx-services` file (UTF-8, no trailing newline). The dev box has `~/.config/ri-creds`, exported in `~/.bashrc` above the non-interactive guard. Non-login shells and cron don't source it, so prefix the variable there |
 

@@ -20,3 +20,7 @@
 __pycache__/
 *.pyc
 skills/.trash/
+# Claude Code's per-machine record of its claude.ai skill download: a round id
+# and timestamps that differ on every host, so every sync conflicted on them.
+skills/synced/*/.last-complete-round
+skills/synced/*/manifest.json

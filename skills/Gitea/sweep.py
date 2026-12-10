@@ -18,8 +18,19 @@ def get(path):
     return json.load(urllib.request.urlopen(r))
 
 
+def open_issues():
+    """Every open issue, not just Gitea's first page: open rocks alone can fill one."""
+    page = 1
+    while True:
+        batch = get(f"/issues?state=open&type=issues&limit=50&page={page}")
+        yield from batch
+        if len(batch) < 50:
+            return
+        page += 1
+
+
 mine, theirs = [], []
-for i in get("/issues?state=open"):
+for i in open_issues():
     labels = {l["name"] for l in i.get("labels") or []}
     n, title = i["number"], i["title"]
     if "triage" in labels:

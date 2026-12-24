@@ -142,6 +142,13 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 
 ---
 
+## Hard refresh in my browser is Shift+F9
+
+- When a deployed page needs reloading past the browser cache, tell me **Shift+F9**. Neither Ctrl+F5 nor
+  Shift+F5 is the no-cache reload in my browser.
+
+---
+
 ## Preferred CLI Tools
 
 Our dev hosts have modern CLI tools installed — prefer them in shell commands. (If one is missing on this host, say so; install via cargo-binstall / dotnet tool / apt as appropriate.)

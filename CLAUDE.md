@@ -120,6 +120,15 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 
 ---
 
+## Link issues, don't just number them
+
+- Whenever a reply mentions a Gitea issue, write it as a markdown link to the issue, e.g.
+  [#126](https://dw.ramsden-international.com/gitea/Ramsden-International/Mallard/issues/126), never a bare `#126`.
+- When you've just posted a comment, link that comment too (the `html_url` the post returns).
+- This covers every issue mention, including the end-of-run summary of `/issues`. I shouldn't have to go and find them.
+
+---
+
 ## Temporary files: use the project's own ./tmp
 
 - Scratch and working files go in a `tmp/` folder inside the current project (`./tmp`), not in the

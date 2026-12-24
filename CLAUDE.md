@@ -62,6 +62,16 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 
 ---
 
+## Ask questions with the question tool
+
+- When you need me to answer or decide something, ask through the AskUserQuestion tool, not as
+  prose at the end of a reply. Put the recommended option first.
+- The client plays an audio cue for those questions. I have many sessions open at once, so a
+  question written in the text gets missed.
+- Don't repeat the question in the reply text as well.
+
+---
+
 ## 5. Version Control
 
 **Commit on the branch that is checked out. Never branch first.**
